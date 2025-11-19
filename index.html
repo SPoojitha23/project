@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modern Accounting Header</title>
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<style>
+
+  html{
+    scroll-behavior: smooth;
+   
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+    
+  }
+
+  body {
+    background: #fff;
+    overflow-x: hidden;
+  }
+
+  .top-bar {
+    background: #fff;
+    border-bottom: 1px solid #eee;
+    color: #333;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 60px;
+    font-size: 14px;
+  }
+
+  .top-left, .top-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .top-left i, .top-right i {
+    color: #0066ff;
+    margin-right: 5px;
+  }
+
+  .hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.hamburger span {
+  width: 28px;
+  height: 3px;
+  background: #333;
+  transition: 0.3s ease;
+  border-radius: 5px;
+}
+
+.hamburger.open span:nth-child(1) {
+  transform: rotate(45deg) translate(6px, 6px);
+}
+
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.open span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+  .navbar {
+    background: #fff;
+    top: 0px;
+    display: flex;
+    position: sticky;
+    z-index: 1;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo img {
+    width: 250px;
+    height: 40px;
+  }
+  .nav-links {
+    display: flex;
+    gap: 30px;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: #222;
+    font-weight: 500;
+    position: relative;
+    transition: color 0.3s ease;
+  }
+
+  .nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 2px;
+    background: #4c77ff;
+    transition: 0.3s ease;
+  }
+
+  .nav-links a:hover::after,
+  .nav-links a.active::after {
+    width: 100%;
+  }
+
+  .nav-links a:hover {
+    color: #4c77ff;
+  }
+
+  .n{
+    background-color: rgb(57,56,56);
+    margin:5px;
+    width:30px;
+    height: 5px;
+    top:0px;
+  }
+
+  .dropdown{
+    background-color: rgb(79,72,69);
+    color: white;
+    width: 50%;
+    top: 10px;
+    right: 0px;
+    display: none;
+    position: absolute;
+  }
+
+  .mblmenu:hover~.dropdown,.dropdown:hover{
+    display: block;
+  }
+  .dropdown>div{
+    border: 1px solid black;
+    padding: 20px;
+  }
+  .mblmenu{
+    display: none;
+  }
+
+  .social-icons {
+    display: flex;
+    gap: 15px;
+  }
+
+  .social-icons a {
+    color: #333;
+    font-size: 18px;
+    transition: color 0.3s ease;
+  }
+
+  .social-icons a:hover {
+    color: #4c77ff;
+  }
+
+   .hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 80vh;
+    background: url('https://jevelin.shufflehound.com/corporate-accounting/wp-content/uploads/sites/32/2019/10/slide.jpg?id=122') center/cover no-repeat;
+    position: relative;
+    color: white;
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(44, 82, 240, 0.7);
+    z-index: 0;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    padding-left: 100px;
+    width: 55%;
+    animation: fadeInLeft 1s ease-in-out;
+  }
+
+  .hero-content h1 {
+    font-size: 50px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 20px;
+  }
+
+  .hero-content p {
+    font-size: 16px;
+    color: #e0e0e0;
+    margin-bottom: 30px;
+    line-height: 1.5;
+  }
+
+  .buttons {
+    display: flex;
+    gap: 20px;
+  }
+
+  .btn {
+    padding: 14px 26px;
+    border-radius: 6px;
+    font-weight: 600;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .btn-light {
+    background: #fff;
+    color: #222;
+  }
+
+  .btn-light:hover {
+    background: #f0f0f0;
+  }
+
+  .btn-outline {
+    background: transparent;
+    border: 2px solid #fff;
+    color: #fff;
+  }
+
+  .btn-outline:hover {
+    background: #fff;
+    color: #222;
+  }
+  .consult-form {
+    position: relative;
+    z-index: 1;
+    background: #fff;
+    color: #333;
+    width: 50%;
+    padding: 50px 40px;
+    box-shadow: 0 5px 30px 27px rgba(72, 71, 71, 0.1);
+    border-radius: 6px;
+    margin-right: 10px;
+    margin-top: 150px;
+    margin-left: 150px;
+  }
+
+  .consult-form h2 {
+    margin-bottom: 25px;
+    color: #111;
+  }
+
+  .consult-form input,
+  .consult-form select,
+  .consult-form textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 15px;
+  }
+
+  .consult-form input:focus,
+  .consult-form select:focus {
+    border-color: #4c77ff;
+    outline: none;
+  }
+
+  .consult-form button {
+    width: 100%;
+    padding: 14px;
+    background: #4c77ff;
+    color: white;
+    font-weight: 600;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .consult-form button:hover {
+    background: #3b5de0;
+  }
+
+  .services {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.subtitle {
+  color: #999;
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+}
+
+.services h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #2b2b4d;
+  margin-bottom: 60px;
+  line-height: 1.4;
+}
+
+.service-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.service-box {
+  max-width: 220px;
+  text-align: center;
+}
+
+.icon {
+  background-color: #eef1ff;
+  color: #4466ff;
+  font-size: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 70px;
+  height: 70px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.service-box h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #2b2b4d;
+  margin-bottom: 10px;
+}
+
+.service-box p {
+  color: #999;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.service-box:hover .icon {
+  background-color: #4466ff;
+  color: #fff;
+  transition: all 0.3s ease;
+}
+
+.man>img{
+  width:319px;
+  height:447px;
+  margin-left: 20%;
+}
+
+.container3{
+  display: flex;
+  justify-content: space-around;
+  gap:10px;
+  padding:10px;
+  scroll-behavior:smooth;
+}
+.container3>.mancontent{
+  width:550px;
+  margin-top: 10%;
+  justify-items:left;
+  justify-content: space-around;
+}
+.container3>.mancontent>button{
+  background-color: #4466ff;
+  width: 30%;
+  height: 13%;
+  border-color: #4c77ff;
+  border-radius: 5%;
+}
+
+.mancontent>button:hover{
+  background-color: #181f51;
+}
+
+.mancontent h5,p{
+  color: grey;
+}
+
+.mancontent h1{
+  color: #222244;
+}
+
+.pricing-section {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.small-title {
+    font-size: 18px;
+    color: #7f7f7f;
+    margin-bottom: 10px;
+}
+
+.main-title {
+    font-size: 42px;
+    font-weight: 700;
+    color: #21233d;
+    margin-bottom: 40px;
+}
+
+.pricing-table {
+    max-width: 900px;
+    margin: auto;
+    background: #fff;
+    padding: 0;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 17px;
+}
+
+thead th {
+    background: #f2f5fc;
+    padding: 18px 0;
+    color: #21233d;
+    font-weight: 700;
+    border: 1px solid #e2e6f0;
+}
+
+tbody td {
+    padding: 16px 0;
+    border: 1px solid #e2e6f0;
+    color: #555;
+}
+
+tbody td:nth-child(2) {
+    color: #333;
+    font-weight: 500;
+}
+
+.custom-row td {
+    background: #f9faff;
+}
+
+.pricing-table table th:nth-child(2) {
+    border-left: 2px solid #3b59ff;
+    border-right: 2px solid #3b59ff;
+}
+
+.pricing-table table th:nth-child(2) {
+    border-top: 2px solid #3b59ff;
+}
+
+.pricing-table table td:nth-child(2) {
+    border-left: 2px solid #3b59ff !important;
+    border-right: 2px solid #3b59ff !important;
+    border-bottom: 2px solid #3b59ff !important;
+}
+
+.custom-price {
+    font-weight: 700;
+    color: #21233d;
+}
+
+.contact-btn {
+    margin-top: 30px;
+    padding: 15px 40px;
+    font-size: 16px;
+    background: #4169ff;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.contact-btn:hover {
+    opacity: 0.85;
+}
+
+.benefits-section {
+    display: grid;
+    grid-template-columns: 60% 40%;
+    align-items: center;
+    padding: 60px 80px;
+}
+
+.content-box {
+    padding-right: 40px;
+}
+
+.top-title {
+    font-size: 18px;
+    color: #9a9a9a;
+    margin-bottom: 10px;
+}
+
+.main-title {
+    font-size: 45px;
+    font-weight: 700;
+    margin: 10px 0 20px;
+}
+
+.subtitle {
+    font-size: 18px;
+    color: #5a5a5a;
+    margin-bottom: 50px;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px 60px;
+}
+
+.feature h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.feature p {
+    font-size: 16px;
+    color: #5a5a5a;
+    line-height: 1.5;
+}
+
+.image-box img {
+    width: 380px;
+    height: 550px;
+    border-radius: 4px;
+    margin-right: 60px;
+    margin-left: 80px;
+}
+
+.testimonials-section {
+    text-align: center;
+    padding: 120px 10px 10px 90px;
+    background: url('https://jevelin.shufflehound.com/corporate-accounting/wp-content/uploads/sites/32/2019/10/testimonials-bg.jpg?id=207') center/cover no-repeat;
+}
+
+.small-title {
+    color: #7c7d83;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.main-title {
+    font-size: 45px;
+    margin-bottom: 50px;
+    color: #21233d;
+    font-weight: 700;
+}
+
+.testimonials-box {
+    background: #fff;
+    max-width: 1250px;
+    margin-bottom:-102px ;
+    margin-left: 45px;
+    margin-right: 20px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    padding: 40px;
+    gap: 40px;
+    border-radius: 6px;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+}
+
+.testimonial {
+    text-align: left;
+    padding: 20px;
+    position: relative;
+}
+
+.border-left {
+    border-left: 1px solid #e0e0e0;
+    padding-left: 40px;
+}
+
+.profile {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 20px;
+}
+
+.text {
+    color: #525252;
+    font-size: 17px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.name {
+    font-size: 20px;
+    margin: 0;
+    font-weight: 700;
+    color: #21233d;
+}
+
+.role {
+    margin-top: 5px;
+    color: #767676;
+    font-size: 15px;
+}
+
+.quote-icon {
+    font-size: 45px;
+    color: #3f51ff;
+    margin-top: 30px;
+    display: inline-block;
+}
+
+  .hero1 {
+  background: url('https://jevelin.shufflehound.com/corporate-accounting/wp-content/uploads/sites/32/2019/09/hire-us.jpg?id=82') center center/cover no-repeat;
+  height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.overlay {
+  background-color: rgba(0, 0, 0, 0.5);
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.content {
+  color: white;
+  text-align: left;
+  max-width: 700px;
+  padding: 20px;
+}
+
+.content h1 {
+  font-size: 2.8rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.content p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #ccc;
+  margin-bottom: 30px;
+}
+
+.hire {
+  background-color: #00d05a;
+  color: white;
+  text-decoration: none;
+  padding: 15px 30px;
+  font-weight: 600;
+  border-radius: 4px;
+  transition: background 0.3s ease;
+}
+
+.hire:hover {
+  background-color: #00b34e;
+}
+
+
+footer {
+  background: #fff;
+  padding: 60px 100px 40px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 40px;
+  border-top: 1px solid #eee;
+}
+
+.footer-left {
+  flex: 1 1 100px;
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.footer-logo img {
+  width: 155px;
+  height: 45px;
+  margin-right: 10px;
+}
+
+.footer-logo h2 {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.footer-left p {
+  color: #555;
+  line-height: 1.6;
+  margin-bottom: 25px;
+  max-width: 400px;
+}
+
+.footer-left small {
+  color: #777;
+}
+
+.footer-col {
+  flex: 1 1 180px;
+}
+
+.footer-col h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: #222;
+}
+
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-col ul li {
+  margin-bottom: 12px;
+}
+
+.footer-col ul li a {
+  text-decoration: none;
+  color: #777;
+  transition: 0.3s;
+}
+
+.footer-col ul li a:hover {
+  color: #4c77ff;
+}
+
+.footer-contact {
+  flex: 1 1 240px;
+}
+
+.footer-contact h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.footer-contact p {
+  color: #777;
+  margin-bottom: 8px;
+}
+
+.social-icons {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.social-icons a {
+  width: 45px;
+  height: 45px;
+  background: #f4f6ff;
+  color: #4c77ff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.social-icons a:hover {
+  background: #4c77ff;
+  color: white;
+}
+
+tr>td:nth-child(2){
+  border-left: 1px solid #3366ff !important;
+  border-right: 1px solid #3366ff !important;
+  border-top: 1px solid #3366ff !important ;
+  border-bottom:  1px solid #3366ff !important;
+}
+
+.achievement-section {
+    width: 100%;
+    text-align: center;
+    position: relative;
+    font-family: Arial, sans-serif;
+}
+
+.achievement-bg {
+    background:url("https://jevelin.shufflehound.com/corporate-accounting/wp-content/uploads/sites/32/2019/10/achievements-bg.jpg?id=288") center/cover no-repeat;
+    color: white;
+    padding: 100px 20px 100px;
+    text-align: center;
+}
+.sub-title {
+    opacity: 0.7;
+    margin-bottom: 10px;
+}
+
+.main-title {
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 40px;
+}
+
+.stats-box {
+    width: 65%;
+    max-width: 900px;
+    height: 120px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: white;
+    padding: 20px 20px;
+    border-radius: 5px;
+    margin: -50px auto;
+    margin-bottom: 150px;
+    box-shadow: 0px 10px 30px rgba(0,0,0,0.15);
+}
+
+.stat-item {
+    padding: 10px;
+    border-right: 1px solid #eee;
+}
+
+.stat-item:last-child {
+    border-right: none;
+}
+
+.stat-item h3 {
+    font-size: 32px;
+    color: #5a42f5;
+    margin-bottom: 10px;
+}
+
+.stat-item p {
+    color: #666;
+    font-size: 14px;
+}
+
+
+@media screen and (width < 576px) {
+
+  .top-bar {
+    flex-direction: column;
+    padding: 10px 20px;
+    font-size: 12px;
+    gap: 8px;
+  }
+
+  .top-left, .top-right {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .navbar {
+    padding: 15px 20px;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+ .nav-links{
+    display: none;
+  }
+  
+  .mblmenu {
+    display: block;
+    width: 20px;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .n {
+    width: 25px;
+    height: 2px;
+    margin: 6px 0;
+  }
+
+  .dropdown{
+    width: 30%;
+    right: 0;
+    top: 45px;
+    background-color: rgb(79, 72, 69);
+  }
+
+  .dropdown > div {
+    padding: 6px;
+    font-size: 16px;
+  }
+
+  .logo img {
+    width: 180px;
+    height: auto;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .hero {
+    flex-direction: column;
+    height: auto;
+    padding: 40px 20px;
+    text-align: center;
+  }
+
+  .hero-content {
+    width: 100%;
+    padding-left: 0;
+  }
+
+  .hero-content h1 {
+    font-size: 32px;
+  }
+
+  .hero-content p {
+    font-size: 14px;
+  }
+
+  .buttons {
+    justify-content: center;
+    flex-direction: column;
+  }
+  .consult-form {
+    width: 100%;
+    margin: 40px 0;
+    padding: 25px 20px;
+  }
+
+  .service-container {
+    flex-direction: column;
+  }
+
+  .service-box {
+    max-width: 100%;
+  }
+
+  .container3 {
+    flex-direction: column;
+    padding: 20px;
+  }
+
+  .man img {
+    width: 100%;
+    height: auto;
+    margin-left: 0;
+  }
+
+  .mancontent {
+    width: 100%;
+    /* margin-left: 120px; */
+    margin-top: 20px;
+  }
+
+  .mancontent button {
+    width: 60%;
+    height: auto;
+  }
+
+  .pricing-table {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  table {
+    font-size: 14px;
+  }
+
+  .main-title {
+    font-size: 28px;
+  }
+
+  .benefits-section {
+    grid-template-columns: 100%;
+    padding: 30px 20px;
+    text-align: center;
+  }
+
+  .content-box {
+    padding-right: 0;
+  }
+
+  .image-box img {
+    margin: 30px auto 0;
+    width: 260px;
+    height: auto;
+  }
+
+  .testimonials-section {
+    padding: 60px 20px;
+  }
+
+  .testimonials-box {
+    grid-template-columns: 100%;
+    margin: 0;
+  }
+
+  .border-left {
+    border-left: none;
+    padding-left: 0;
+  }
+
+  .hero1 {
+    height: auto;
+    padding: 60px 20px;
+  }
+
+  .content {
+    text-align: center;
+  }
+
+  .content h1 {
+    font-size: 28px;
+  }
+
+  footer {
+    padding: 20px 20px;
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-left p {
+    max-width: 100%;
+  }
+
+  .footer-col, .footer-contact {
+    flex: 100%;
+  }
+
+  .social-icons {
+    justify-content: center;
+  }
+
+  .stats-box {
+    grid-template-columns: 1fr;
+    height: auto;
+    width: 90%;
+    margin-bottom: 60px;
+  }
+
+  .stat-item {
+    border-right: none;
+    border-bottom: 1px solid #eee;
+  }
+
+  .stat-item:last-child {
+    border-bottom: none;
+  }
+}
+
+</style>
+</style>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="top-left">
+      <div><i class="fa-regular fa-envelope"></i> brandname@company.co</div>
+      <div><i class="fa-solid fa-phone"></i> 470 344 424 4252</div>
+      <div><i class="fa-regular fa-clock"></i> Mon - Fri. 11AM - 7PM</div>
+    </div>
+    
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <div class="top-right">
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fa-solid fa-magnifying-glass"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <nav class="navbar">
+    <div class="logo">
+      <img src="https://jevelin.shufflehound.com/corporate-accounting/wp-content/uploads/sites/32/2019/10/logo.png" alt="Logo">
+    </div>
+
+    <div class="nav-links">
+      <a href="#" class="active">Home</a>
+      <a href="#">Services</a>
+      <a href="#">About Us</a>
+      <a href="#">Why Us</a>
+      <a href="#">Testimonials</a>
+      <a href="#">Prices</a>
+    </div>
+    <div class="mblmenu">
+      <div class="n"></div>
+      <div class="n"></div>
+      <div class="n"></div>
+    </div>
+    <div class="dropdown">
+      <div><a href="Home" style="text-decoration: none; color: white;">Home</a></div>
+      <div><a href="Services" style="text-decoration: none; color: white;">Services</a></div>
+      <div><a href="About Us" style="text-decoration: none; color: white;">About Us</a></div>
+      <div><a href="Why Us" style="text-decoration: none; color: white;">Why Us</a></div>
+      <div><a href="Testimonals" style="text-decoration: none; color: white;">Testimonals</a></div>
+      <div><a href="Prices" style="text-decoration: none; color: white;">Prices</a></div>
+    </div>
+
+  </nav>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Accounting services<br>starting from <span style="color:#fff; text-decoration: underline;">$50/mon</span></h1>
+      <p>It didn’t members sit well way room editing shorthand means racially service.<br>
+      Damaging shock parties educational.</p>
+      <div class="buttons">
+        <button class="btn btn-light">Our services</button>
+        <button class="btn btn-outline">Hire us <i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+    </div>
+
+    <div data-aos="fade-up">
+    <div class="consult-form">
+      <h2>Book a consultation!</h2>
+      <input type="text" placeholder="Company name">
+      <input type="text" placeholder="Phone number">
+      <input type="email" placeholder="E-mail">
+      <select>
+        <option>Subject for consultation</option>
+        <option>Tax filing</option>
+        <option>Auditing</option>
+        <option>Payroll</option>
+      </select>
+      <p style="font-size: 13px; color: #666;">It didn’t members sit well way room editing shorthand means racially service.</p><br>
+      <button>Send message</button>
+    </div>
+    </div>
+  </section>
+
+
+  <section class="services">
+    <p class="subtitle">What we do</p>
+    <h2>We offer premium accounting<br>services to our clients</h2>
+
+    <div class="service-container">
+      <div class="service-box">
+        <div class="icon"><i class="fas fa-glasses"></i></div>
+        <h3>Accounting service</h3>
+        <p>Now is the winter of our discontent<br>Made glorious summer by this sun of York</p>
+      </div>
+
+      <div class="service-box">
+        <div class="icon"><i class="fas fa-envelope-open-text"></i></div>
+        <h3>Document management</h3>
+        <p>Now is the winter of our discontent<br>Made glorious summer by this sun of York</p>
+      </div>
+
+      <div class="service-box">
+        <div class="icon"><i class="fas fa-headset"></i></div>
+        <h3>Client support</h3>
+        <p>Now is the winter of our discontent<br>Made glorious summer by this sun of York</p>
+      </div>
+
+      <div class="service-box">
+        <div class="icon"><i class="fas fa-chart-line"></i></div>
+        <h3>Finance analysis</h3>
+        <p>Now is the winter of our discontent<br>Made glorious summer by this sun of York</p>
+      </div>
+    </div>
+  </section>
+
+  <div data-aos="fade-up">
+  <div class="container3">
+    <div class="man">
+      <img src="https://jevelin.shufflehound.com/corporate-accounting/wp-content/uploads/sites/32/2019/09/about-us.jpg" alt="">
+    </div>
+    <div class="mancontent">
+      <h5>About us</h5><br>
+      <h1>We are innovation & efficiency</h1><br><br>
+      <p>Now is the winter of our discontent Made glorious summer by this <br> sun of York; And all the clouds that lour’d upon our house In the deep <br> bosom of the ocean buried. Now are our brows bound with <br> victorious wreaths</p>
+      <br><br>
+      <button>Learn more</button>
+    </div>
+    </div>
+  </div>
+
+  <br><br>
+
+  <section class="achievement-section">
+    <div class="achievement-bg">
+        <p class="sub-title">Some facts</p>
+        <h2 class="main-title">Achievements in number</h2>
+    </div>
+
+    <div class="stats-box">
+        <div class="stat-item">
+            <h3 class="count" data-target="512">0</h3>
+            <i class="fa-solid fa-check"></i>
+            <p>Finished Projects</p>
+        </div>
+
+        <div class="stat-item">
+            <h3 class="count" data-target="733">0</h3>
+            <i class="fa-solid fa-check"></i>
+            <p>Finished Projects</p>
+        </div>
+
+        <div class="stat-item">
+            <h3 class="count" data-target="10000">0</h3>
+            <i class="fa-solid fa-check"></i>
+            <p>Finished Projects</p>
+        </div>
+    </div>
+</section>
+
+  <section class="benefits-section">
+    <div class="content-box">
+
+        <p class="top-title">Why us</p>
+
+        <h1 class="main-title">Benefits you get as a client</h1>
+
+        <p class="subtitle">
+            Appearing registration home aren’t policies mean indemnify.
+        </p>
+
+        <div class="features-grid">
+
+            <div class="feature">
+                <h3>Financial experts</h3>
+                <p>
+                    Now is the winter of our discontent <br>
+                    Made glorious summer by this sun of York
+                </p>
+            </div>
+
+            <div class="feature">
+                <h3>Weekly statistics</h3>
+                <p>
+                    Now is the winter of our discontent <br>
+                    Made glorious summer by this sun of York
+                </p>
+            </div>
+
+            <div class="feature">
+                <h3>Fast tax reports</h3>
+                <p>
+                    Now is the winter of our discontent <br>
+                    Made glorious summer by this sun of York
+                </p>
+            </div>
+
+            <div class="feature">
+                <h3>24/7 support</h3>
+                <p>
+                    Now is the winter of our discontent <br>
+                    Made glorious summer by this sun of York
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+    <div data-aos="fade-up">
+    <div class="image-box">
+        <img src="https://jevelin.shufflehound.com/corporate-accounting/wp-content/uploads/sites/32/2019/09/why-us.jpg" alt="benefits image">
+    </div>
+    </div>
+
+</section>
+<br>
+
+<section class="testimonials-section">
+
+    <p class="small-title">Testimonials</p>
+    <h2 class="main-title">Client testimonials</h2>
+
+    <div class="testimonials-box">
+        <div class="testimonial">
+            <img src="https://jevelin.shufflehound.com/corporate-accounting/wp-content/uploads/sites/32/2019/10/testimonials-client1.jpg" class="profile">
+
+            <p class="text">
+                Now is the winter of our discontent. Made glorious summer by this sun of York.
+                And all the clouds that lour’d upon our house.  
+                In the deep bosom of the ocean buried.
+            </p>
+
+            <h3 class="name">Arnold Oak</h3>
+            <p class="role">Oak corporation co-founder</p>
+
+            <span class="quote-icon">❝</span>
+        </div>
+
+        <div class="testimonial border-left">
+            <img src="https://jevelin.shufflehound.com/corporate-accounting/wp-content/uploads/sites/32/2019/10/testimonials-client2.png" class="profile">
+
+            <p class="text">
+                Now is the winter of our discontent. Made glorious summer by this sun of York.
+                And all the clouds that lour’d upon our house.  
+                In the deep bosom of the ocean buried.
+            </p>
+            <h3 class="name">Amber Grassling</h3>
+            <p class="role">Grassling corporation co-founder</p>
+            <span class="quote-icon">❝</span>
+        </div>
+    </div>
+</section>
+
+<br>
+
+<section class="pricing-section">
+    <p class="small-title">Price list</p>
+    <h2 class="main-title">We price accordingly</h2>
+    <div class="pricing-table">
+        <table>
+            <thead>
+                <tr>
+                    <th>Document count</th>
+                    <th>Price</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>1 – 30</td><td>40,00 €</td></tr>
+                <tr><td>31 – 50</td><td>60,00 €</td></tr>
+                <tr><td>51 – 70</td><td>100,00 €</td></tr>
+                <tr><td>71 – 100</td><td>130,00 €</td></tr>
+                <tr><td>101 – 130</td><td>150,00 €</td></tr>
+                <tr><td>131 – 160</td><td>200,00 €</td></tr>
+                <tr><td>161 – 180</td><td>230,00 €</td></tr>
+                <tr><td>181 – 200</td><td>260,00 €</td></tr>
+                <tr><td>201 – 230</td><td>300,00 €</td></tr>
+                <tr class="custom-row">
+                    <td>231 – …</td>
+                    <td class="custom-price">Custom pricing</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <button class="contact-btn">Contact us</button>
+</section>
+
+   <section class="hero1">
+    <div class="overlay">
+      <div class="content">
+        <h1>Financial experts one click away!</h1>
+        <p>It didn’t members sit well way room editing shorthand means racially service.<br>
+        Damaging shock parties educational</p>
+        <a href="#" class="hire">Hire us today!</a>
+      </div>
+    </div>
+  </section>
+
+
+  <footer>
+  <div class="footer-left">
+    <div class="footer-logo">
+      <img src="https://jevelin.shufflehound.com/corporate-accounting/wp-content/uploads/sites/32/2019/09/logo.png" alt="Logo">
+    </div>
+    <p>Now is the winter of our discontent made glorious summer by this sun of York.</p>
+    <small>© 2025 Jevelin. All Rights Reserved.</small>
+  </div>
+
+  <div class="footer-col">
+    <h3>Services</h3>
+    <ul>
+      <li><a href="#">Accounting</a></li>
+      <li><a href="#">Financing</a></li>
+      <li><a href="#">New business</a></li>
+    </ul>
+  </div>
+
+  <div class="footer-col">
+    <h3>About us</h3>
+    <ul>
+      <li><a href="#">Why us</a></li>
+      <li><a href="#">Testimonials</a></li>
+      <li><a href="#">About</a></li>
+    </ul>
+  </div>
+
+  <div class="footer-contact">
+    <h3>Contact information</h3>
+    <p>470 344 424 4252</p>
+    <p>brand@company.com</p>
+    <div class="social-icons">
+      <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+      <a href="#"><i class="fa-brands fa-twitter"></i></a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({
+  duration: 1200
+});
+</script>
+</body>
+</html>
+<script>
+function animateCounter(counter) {
+    const target = +counter.getAttribute("data-target");
+    let count = 0;
+    let speed = target / 100; 
+
+    function update() {
+        count += speed;
+        if (count < target) {
+            counter.textContent = Math.round(count);
+            requestAnimationFrame(update);
+        } else {
+            counter.textContent = target.toLocaleString(); 
+        }
+    }
+
+    update();
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    const counters = document.querySelectorAll(".count");
+    counters.forEach(counter => {
+        animateCounter(counter);
+    });
+});
+</script>
